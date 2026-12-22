@@ -3,6 +3,7 @@
 // 3) Set Realtime Database rules for testing only as explained in README.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDBMWVHtXu5AsH_Q8VoFVViwTLNWkWAz74",
@@ -21,6 +22,7 @@ function say(s){status.textContent=s}
 function requireFirebase(){if(!configured){say("Firebase setup needed. Follow README first.");alert("Firebase setup is not finished. Open README.txt and add your Firebase config.");return false}return true}
 async function enter(c,create=false){
  if(!requireFirebase())return;
+  await authReady;
  roomCode=c;roomRef=ref(db,"rooms/"+c);showRoom(c);
  if(create) await set(roomRef,{createdAt:Date.now(),source:null,action:"pause",time:0,updatedAt:Date.now()});
  if(unsubscribe)unsubscribe();
@@ -60,7 +62,10 @@ function applyAction(data){
 }
 function getYoutubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").pop();}catch{}return null}
 function escapeAttr(s){return String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;")}
-const app=initializeApp(firebaseConfig);if(configured)db=getDatabase(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const authReady = signInAnonymously(auth);
+if (configured) db = getDatabase(app);
 $("createBtn").onclick=()=>enter(code(),true);
 $("joinBtn").onclick=()=>{const c=$("roomInput").value.trim().toUpperCase();if(c)enter(c)};
 $("copyBtn").onclick=()=>navigator.clipboard.writeText(roomCode).then(()=>say("Room code copied!"));
