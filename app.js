@@ -5,11 +5,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  databaseURL: "PASTE_DATABASE_URL",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDBMWVHtXu5AsH_Q8VoFVViwTLNWkWAz74",
+  authDomain: "together-watch-f504b.firebaseapp.com",
+  databaseURL: "https://together-watch-f504b-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "together-watch-f504b",
+  appId: "1:106545624712:web:f6bb37c6df5d6fab2ad13d",
 };
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));
 let db = null, roomCode = "", roomRef = null, unsubscribe = null, applyingRemote = false;
