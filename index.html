@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171326"><link rel="manifest" href="manifest.json">
+<title>Together Watch ❤️</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header><div class="logo">♥</div><div><h1>Together Watch</h1><p>Two phones · One movie</p></div></header>
+  <section class="panel" id="home">
+    <h2>Start watching together</h2>
+    <button id="createBtn">Create private room</button>
+    <div class="join"><input id="roomInput" placeholder="Enter room code" maxlength="8"><button class="secondary" id="joinBtn">Join room</button></div>
+    <p class="hint">Create a room and share its code with your partner.</p>
+  </section>
+  <section class="panel hidden" id="room">
+    <div class="roomtop"><div><p class="eyebrow">PRIVATE ROOM</p><h2 id="roomName">Room</h2></div><button id="copyBtn" class="secondary small">Copy code</button></div>
+    <p class="hint">Room code: <strong id="roomCode"></strong></p>
+    <div class="tabs"><button class="tab active" data-tab="youtube">YouTube</button><button class="tab" data-tab="direct">Video link</button><button class="tab" data-tab="local">Local file</button></div>
+    <div id="youtubePane" class="sourcePane">
+      <input id="youtubeUrl" placeholder="Paste YouTube URL">
+      <button id="loadYoutube">Load YouTube video</button>
+    </div>
+    <div id="directPane" class="sourcePane hidden">
+      <input id="directUrl" placeholder="Paste direct .mp4 video URL">
+      <button id="loadDirect">Load video link</button>
+    </div>
+    <div id="localPane" class="sourcePane hidden">
+      <input id="localFile" type="file" accept="video/*">
+      <p class="hint">Both people must choose the same video file on their own phone. The file itself is not uploaded.</p>
+    </div>
+    <div class="player" id="player"><div class="placeholder">🎬<br><span>Choose a video source to begin</span></div></div>
+    <div class="controls"><button id="playBtn">▶ Play</button><button id="pauseBtn" class="secondary">Ⅱ Pause</button></div>
+    <p class="hint" id="status">Waiting for a video…</p>
+    <button id="leaveBtn" class="textbtn">Leave room</button>
+  </section>
+  <footer>Made with ❤️ for movie nights</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
