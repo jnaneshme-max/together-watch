@@ -134,7 +134,9 @@ async function createYouTubePlayer(id) {
           } else if (event.data === YT.PlayerState.PAUSED) {
             sendAction("pause", time);
           }
-        }
+        },
+onAutoplayBlocked: () => {
+  say("YouTube blocked autoplay. Tap Play once on this phone.");
       }
     });
   } catch (error) {
